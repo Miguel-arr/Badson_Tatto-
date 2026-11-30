@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Archivos de entorno
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Compilaciones y caché
+.next/
+**/.next/
+dist/
+**/dist/
+.sanity/
+**/.sanity/
