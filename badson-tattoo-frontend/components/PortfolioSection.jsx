@@ -1,11 +1,20 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { Lightbox, PortfolioCard } from '@/components/PortfolioCard';
 
 export default function PortfolioSection({ items = [] }) {
+  const [selected, setSelected] = useState(null);
   const display = items.slice(0, 6);
 
   return (
     <section className="py-28 px-4 bg-zinc-900/20 border-y border-zinc-800/40">
+      {selected && (
+        <Lightbox item={selected} onClose={() => setSelected(null)} />
+      )}
+
       <div className="max-w-7xl mx-auto">
 
         {/* ── Header ── */}
@@ -31,26 +40,12 @@ export default function PortfolioSection({ items = [] }) {
         {/* ── Grid ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {display.map((item, i) => (
-            <div
+            <PortfolioCard
               key={item._id || item.id || i}
-              className="portfolio-card group aspect-[3/4] bg-zinc-900 cursor-pointer"
-            >
-              <img
-                src={item.src || item.imageUrl}
-                alt={item.title || item.category}
-                loading={i < 3 ? 'eager' : 'lazy'}
-              />
-              <div className="portfolio-overlay">
-                <div>
-                  <p className="text-red-500 text-[10px] font-outfit font-black tracking-[0.2em] uppercase mb-1">
-                    {item.category}
-                  </p>
-                  <p className="text-white text-lg font-outfit font-bold leading-tight">
-                    {item.title}
-                  </p>
-                </div>
-              </div>
-            </div>
+              item={item}
+              onClick={setSelected}
+              eager={i < 3}
+            />
           ))}
         </div>
 
