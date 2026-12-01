@@ -6,6 +6,8 @@ import { PORTFOLIO_ITEMS } from '@/lib/portfolio-data';
 import { client } from '@/sanity/client';
 import { featuredPortfolioQuery } from '@/sanity/queries';
 
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage() {
   // Intenta traer datos reales de Sanity.
   // Si el artista aún no ha subido fotos, usa los datos de ejemplo.

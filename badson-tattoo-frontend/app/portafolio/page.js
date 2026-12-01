@@ -9,6 +9,8 @@ export const metadata = {
     'Galería completa de trabajos: Realismo Negro y Gris, Blackwork, Retratos, Mangas Completas y más. Tatuaje artístico de alta calidad.',
 };
 
+export const dynamic = 'force-dynamic';
+
 export default async function PortafolioPage() {
   // Datos de Sanity en tiempo real. Fallback a mock si el CMS está vacío.
   let items = [];
