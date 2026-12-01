@@ -8,6 +8,8 @@ export const portfolioQuery = groq`
     category,
     featured,
     "src": image.asset->url,
+    "images": images[].asset->url,
+    "videoUrl": video.asset->url,
     publishedAt
   }
 `;
@@ -18,6 +20,8 @@ export const featuredPortfolioQuery = groq`
     _id,
     title,
     category,
-    "src": image.asset->url
+    "src": image.asset->url,
+    "images": images[].asset->url,
+    "videoUrl": video.asset->url
   }
 `;

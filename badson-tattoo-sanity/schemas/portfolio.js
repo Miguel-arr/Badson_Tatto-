@@ -14,8 +14,7 @@ export const portfolio = {
       name:  'image',
       title: 'Imagen del tatuaje',
       type:  'image',
-      options: { hotspot: true }, // permite reencuadrar la imagen desde el panel
-      validation: (Rule) => Rule.required().error('La imagen es obligatoria'),
+      options: { hotspot: true },
     },
     {
       name:  'category',
@@ -40,6 +39,20 @@ export const portfolio = {
       type:         'boolean',
       description:  'Los trabajos destacados aparecen en la sección de inicio.',
       initialValue: false,
+    },
+    {
+      name:        'images',
+      title:       'Fotos adicionales (galería)',
+      type:        'array',
+      of:          [{ type: 'image', options: { hotspot: true } }],
+      description: 'Sube más fotos de este trabajo — aparecen en el carrusel al hacer clic en la tarjeta.',
+    },
+    {
+      name:        'video',
+      title:       'Video del trabajo (.mp4)',
+      type:        'file',
+      options:     { accept: 'video/mp4' },
+      description: 'Sube un video .mp4 del proceso o resultado del tatuaje.',
     },
     {
       name:         'publishedAt',
